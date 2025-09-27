@@ -1,0 +1,331 @@
+@use '../styles/tokens.scss' as tokens;
+
+.container {
+  background: tokens.$surface;
+  border: 1px solid tokens.$border;
+  border-radius: tokens.$radius;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: tokens.$surface;
+  color: tokens.$text;
+
+  .summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    h3 {
+      margin: 0 0 0.25rem 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: tokens.$text;
+    }
+
+    p {
+      margin: 0;
+      font-size: 12px;
+      color: tokens.$muted;
+    }
+  }
+}
+
+.toggleButton {
+  background: transparent;
+  color: tokens.$text;
+  border: 1px solid tokens.$border;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: rgba(255,255,255,0.06);
+    border-color: tokens.$primary;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.content {
+  padding: 12px 16px;
+}
+
+.fileList {
+  margin-bottom: 16px;
+
+  h4 {
+    margin: 0 0 1rem 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: tokens.$text;
+  }
+}
+
+.files {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid tokens.$border;
+  border-radius: 8px;
+  background: tokens.$surface-2;
+}
+
+.fileItem {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid tokens.$border;
+  font-size: 13px;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .repoName {
+    background: rgba(59,130,246,0.15);
+    color: #cfe0ff;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-right: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .fileName {
+    font-weight: 500;
+    color: tokens.$text;
+    margin-right: 0.75rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .filePath {
+    color: tokens.$muted;
+    font-family: tokens.$font-mono;
+    font-size: 12px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.commitForm {
+  .inputGroup {
+    margin-bottom: 12px;
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: tokens.$text;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+
+  .textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid tokens.$border;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 80px;
+    transition: all 0.2s ease;
+    background: tokens.$surface-2;
+    color: tokens.$text;
+
+    &:focus {
+      outline: none;
+      border-color: tokens.$primary;
+      box-shadow: none;
+    }
+
+    &:disabled {
+      background: rgba(255,255,255,0.04);
+      cursor: not-allowed;
+    }
+
+    &::placeholder {
+      color: tokens.$muted;
+    }
+  }
+
+  .error {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 10px 12px;
+    background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.25);
+    border-radius: 8px;
+    color: #ef4444;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  .cancelButton {
+    background: transparent;
+    color: tokens.$muted;
+    border: 1px solid tokens.$border;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: rgba(255,255,255,0.06);
+      border-color: tokens.$border;
+      color: tokens.$text;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  .commitButton {
+    background: tokens.$primary;
+    color: #fff;
+    border: 1px solid tokens.$primary-600;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &:hover:not(:disabled) {
+      background: tokens.$primary-600;
+    }
+
+    &:active:not(:disabled) {
+      transform: none;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      animation: spin 1s linear infinite;
+    }
+  }
+}
+
+.quickCommit {
+  padding: 12px 16px;
+  text-align: center;
+}
+
+.quickButton {
+  background: transparent;
+  color: tokens.$text;
+  border: 1px solid tokens.$border;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  &:hover:not(:disabled) {
+    background: rgba(255,255,255,0.06);
+    border-color: tokens.$primary;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+
+    .summary {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+  }
+
+  .content {
+    padding: 12px;
+  }
+
+  .fileList {
+    margin-bottom: 12px;
+  }
+
+  .fileItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    .repoName {
+      margin-right: 0;
+    }
+
+    .fileName {
+      margin-right: 0;
+    }
+  }
+
+  .commitForm {
+    .actions {
+      flex-direction: column;
+    }
+
+    .cancelButton,
+    .commitButton {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}

@@ -1,0 +1,253 @@
+@use '../styles/tokens.scss' as tokens;
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: tokens.$surface;
+  color: tokens.$text;
+}
+
+.header {
+  padding: 12px 16px;
+  border-bottom: 1px solid tokens.$border;
+  background: tokens.$surface;
+
+  h3 {
+    margin: 0 0 0.25rem 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: tokens.$text;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12px;
+    color: tokens.$muted;
+  }
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 0;
+}
+
+.repositoryItem {
+  padding: 10px 16px;
+  border-bottom: 1px solid tokens.$border;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(255,255,255,0.04);
+  }
+
+  &.selected {
+    background: rgba(59,130,246,0.12);
+    border-left: 3px solid tokens.$primary;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.repositoryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.nameSection {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.nameInfo {
+  min-width: 0;
+  flex: 1;
+}
+
+.name {
+  margin: 0 0 0.25rem 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: tokens.$text;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fullName {
+  margin: 0;
+  font-size: 12px;
+  color: tokens.$muted;
+  font-family: tokens.$font-mono;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visibility {
+  color: tokens.$muted;
+  flex-shrink: 0;
+}
+
+.description {
+  margin: 0 0 0.75rem 0;
+  font-size: 12px;
+  color: tokens.$muted;
+  line-height: 1.4;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.repositoryFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: tokens.$muted;
+}
+
+.branch {
+  background: rgba(255,255,255,0.06);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: tokens.$font-mono;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.linkButton {
+  background: transparent;
+  color: #fff;
+  border: 1px solid tokens.$border;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: tokens.$primary;
+    color: tokens.$text;
+  }
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  color: tokens.$muted;
+
+  .spinner {
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+  }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  color: tokens.$muted;
+  text-align: center;
+
+  h3 {
+    margin: 1rem 0 0.5rem 0;
+    color: tokens.$text;
+    font-size: 18px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12px;
+  }
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  color: #ef4444;
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: 6px;
+  margin: 1rem;
+  font-size: 14px;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem;
+  }
+
+  .repositoryItem {
+    padding: 1rem;
+  }
+
+  .repositoryHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .nameSection {
+    width: 100%;
+  }
+
+  .repositoryFooter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .meta {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .linkButton {
+    flex: 1;
+    text-align: center;
+  }
+}

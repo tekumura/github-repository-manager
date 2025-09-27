@@ -1,0 +1,75 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 12px;
+  background: #0f1115;
+  color: #e5e7eb;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0));
+}
+
+.titleWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.meta { display: flex; flex-direction: column; }
+.name { font-weight: 600; color: #f9fafb; }
+.path { font-size: 12px; opacity: 0.7; }
+
+.close {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  color: inherit;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.loading, .error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+}
+
+.spinner { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
+
+.codeWrap {
+  position: relative;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.pre {
+  margin: 0;
+  padding: 8px 0;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  padding: 0 12px;
+}
+.gutter {
+  color: #9ca3af;
+  text-align: right;
+  padding-right: 12px;
+  user-select: none;
+}
+.code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  white-space: pre-wrap;
+}

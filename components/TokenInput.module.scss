@@ -1,0 +1,202 @@
+@use '../styles/tokens.scss' as tokens;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: tokens.$bg;
+  color: tokens.$text;
+  font-family: tokens.$font-sans;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+  color: tokens.$text;
+
+  .icon {
+    margin-bottom: 8px;
+    opacity: 0.9;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+  }
+
+  p {
+    font-size: 13px;
+    opacity: 0.75;
+    margin: 0;
+  }
+}
+
+.form {
+  background: tokens.$surface;
+  padding: 18px;
+  border-radius: tokens.$radius-lg;
+  width: 100%;
+  max-width: 520px;
+  border: 1px solid tokens.$border;
+}
+
+.inputGroup {
+  margin-bottom: 16px;
+}
+
+.label {
+  display: block;
+  font-weight: 600;
+  color: tokens.$text;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 40px 12px 12px;
+  border: 1px solid tokens.$border;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.15s ease;
+  background: tokens.$surface-2;
+  color: tokens.$text;
+
+  &:focus {
+    outline: none;
+    border-color: tokens.$primary;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    background: rgba(255,255,255,0.04);
+    cursor: not-allowed;
+  }
+
+  &::placeholder {
+    color: tokens.$muted;
+  }
+}
+
+.toggleButton {
+  position: absolute;
+  right: 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: tokens.$muted;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: tokens.$text;
+    background: rgba(255,255,255,0.06);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.error {
+  color: tokens.$error;
+  font-size: 12px;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.submitButton {
+  width: 100%;
+  padding: 12px;
+  background: tokens.$primary;
+  color: #fff;
+  border: 1px solid tokens.$primary-600;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: tokens.$primary-600;
+  }
+
+  &:active:not(:disabled) {
+    transform: none;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.help {
+  margin-top: 16px;
+  padding: 12px;
+  background: tokens.$surface-2;
+  border-radius: 10px;
+  border: 1px solid tokens.$border;
+
+  h3 {
+    margin: 0 0 10px 0;
+    color: tokens.$text;
+    font-size: 13px;
+  }
+
+  ol {
+    margin: 0;
+    padding-left: 1.5rem;
+    color: tokens.$muted;
+    line-height: 1.6;
+
+    li {
+      margin-bottom: 0.5rem;
+
+      code {
+        background: rgba(255,255,255,0.06);
+        padding: 0.2rem 0.4rem;
+        border-radius: 6px;
+        font-family: tokens.$font-mono;
+        font-size: 12px;
+        color: tokens.$text;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .header {
+    margin-bottom: 16px;
+
+    h1 {
+      font-size: 18px;
+    }
+
+    p {
+      font-size: 12px;
+    }
+  }
+
+  .form {
+    padding: 16px;
+  }
+}
